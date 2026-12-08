@@ -1,0 +1,29 @@
+{
+  "server": "WebMCPSServer",
+  "version": "1.0.0",
+  "purpose": "Read public pages, search the web and GitHub, and download public files.",
+  "outputSchemaPolicy": "Read the input and output schemas from tools/list. Successful calls return structuredContent.",
+  "tools": [
+    { "name": "ServerInfo", "category": "inspection", "risk": "none", "description": "Show transport and configured providers.", "source": "WebTools.cs" },
+    { "name": "web_open_url", "category": "web_research", "risk": "network", "description": "Read a public page, optionally using Chromium.", "source": "WebTools.cs" },
+    { "name": "web_extract_links", "category": "web_research", "risk": "network", "description": "Extract links from a public page.", "source": "WebTools.cs" },
+    { "name": "web_crawl_url", "category": "web_research", "risk": "network", "description": "Read a bounded set of same-host pages.", "source": "WebTools.cs" },
+    { "name": "web_download_url", "category": "download", "risk": "network_and_storage", "description": "Save a public file and return a download ID.", "source": "WebTools.cs" },
+    { "name": "web_read_download", "category": "download", "risk": "none", "description": "Read a bounded byte range of a saved file as Base64.", "source": "WebTools.cs" },
+    { "name": "web_search_google", "category": "web_research", "risk": "network", "description": "Search Google via Serper or public HTML.", "source": "WebTools.cs" },
+    { "name": "web_search_google_ai_mode", "category": "web_research", "risk": "network", "description": "Open Google AI Mode in Chromium and copy its visible answer and source links to the MCP client.", "source": "WebTools.cs" },
+    { "name": "web_search_duck_duck_go", "category": "web_research", "risk": "network", "description": "Search DuckDuckGo via public HTML.", "source": "WebTools.cs" },
+    { "name": "web_search_brave", "category": "web_research", "risk": "network", "description": "Search Brave via its API.", "source": "WebTools.cs" },
+    { "name": "web_search_parallel", "category": "web_research", "risk": "network", "description": "Search multiple providers and deduplicate results.", "source": "WebTools.cs" },
+    { "name": "web_research_parallel", "category": "web_research", "risk": "network", "description": "Search multiple providers and open top results.", "source": "WebTools.cs" },
+    { "name": "github_search_repositories", "category": "github", "risk": "network", "description": "Search GitHub repositories.", "source": "GitHubTools.cs" },
+    { "name": "github_search_code", "category": "github", "risk": "network", "description": "Search GitHub code with an API token.", "source": "GitHubTools.cs" },
+    { "name": "github_search_issues", "category": "github", "risk": "network", "description": "Search GitHub issues and pull requests.", "source": "GitHubTools.cs" },
+    { "name": "github_list_directory", "category": "github", "risk": "network", "description": "List repository entries at a path and optional ref.", "source": "GitHubTools.cs" },
+    { "name": "github_get_file", "category": "github", "risk": "network", "description": "Read a UTF-8 file at a path and optional ref.", "source": "GitHubTools.cs" }
+  ],
+  "transports": {
+    "http": { "default": true, "kind": "Streamable HTTP", "endpoint": "http://127.0.0.1:5057/mcp" },
+    "stdio": { "default": false, "kind": "stdio", "enable_with": "--transport=stdio" }
+  }
+}

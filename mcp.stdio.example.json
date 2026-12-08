@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "WebMCPSServer": {
+      "command": "dotnet",
+      "args": [
+        "C:\\Users\\wawer\\Desktop\\GIT_Projects\\VisualStudio_Projects\\02.WebMCPServer\\bin\\Release\\net10.0\\WebMCPSServer.dll",
+        "--transport=stdio"
+      ]
+    }
+  }
+}

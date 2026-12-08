@@ -1,0 +1,29 @@
+name: webmcpsserver
+
+services:
+  webmcp:
+    container_name: WebMCPSServer
+    platform: "${WEBMCP_PLATFORM:-linux/amd64}"
+    build: .
+    image: webmcpsserver:local
+    init: true
+    restart: unless-stopped
+    shm_size: 128m
+    security_opt:
+      - seccomp=./docker/playwright-seccomp.json
+    ports:
+      - "${WEBMCP_BIND_ADDRESS:-127.0.0.1}:${WEBMCP_PORT:-5057}:8080"
+    environment:
+      WebMcp__AccessToken: "${WEBMCP_ACCESS_TOKEN:?Set WEBMCP_ACCESS_TOKEN in .env or in the environment}"
+      WebMcp__BrowserEnabled: "${WEBMCP_BROWSER_ENABLED:-true}"
+      WebMcp__GoogleAiModeProfileDirectory: /data/google-ai-profile
+      WebMcp__SerperApiKey: "${SERPER_API_KEY:-}"
+      WebMcp__BraveApiKey: "${BRAVE_API_KEY:-}"
+      WebMcp__GitHubToken: "${GITHUB_TOKEN:-}"
+    volumes:
+      - downloads:/data/downloads
+      - google-ai-profile:/data/google-ai-profile
+
+volumes:
+  downloads:
+  google-ai-profile:

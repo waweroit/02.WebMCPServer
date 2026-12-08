@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "WebMCPSServer": {
+      "url": "http://127.0.0.1:5057/mcp",
+      "headers": {
+        "Authorization": "Bearer REPLACE_WITH_WEBMCP_ACCESS_TOKEN"
+      }
+    }
+  }
+}

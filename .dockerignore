@@ -1,0 +1,13 @@
+.git
+.vs
+**/bin
+**/obj
+**/TestResults
+downloads
+artifacts
+**/.env
+**/.env.*
+**/*.user
+**/*.suo
+**/*.log
+docker
